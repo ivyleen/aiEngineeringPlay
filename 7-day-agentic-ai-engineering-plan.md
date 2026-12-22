@@ -130,6 +130,11 @@ can inspect a local repository.
 -   [ ] Watch selected introductory sections of [freeCodeCamp ---
     Agentic AI: Complete Course for
     Beginners](https://www.youtube.com/watch?v=Zy7EXDONlTY).
+-   [ ] Prioritise these timestamps:
+    -   00:08-00:41: Evolution from LLMs to agentic AI
+    -   00:41-01:33: Agent characteristics and components
+    -   01:33-02:06: Asynchronous Python
+    -   02:06-03:27: Pydantic and structured data
 -   [ ] Focus on LLMs versus agents, agent components, structured data,
     tool calling and the first single-agent example.
 -   [ ] Study the difference between a model response, a tool call, a
@@ -188,8 +193,13 @@ expose safe tools through MCP.
 -   [ ] Continue the relevant tool-calling and multi-agent sections of
     the [freeCodeCamp Agentic AI
     course](https://www.youtube.com/watch?v=Zy7EXDONlTY).
+-   [ ] Prioritise these timestamps:
+    -   03:27-04:49: Building a single agent
+    -   04:49-06:30: Building a multi-agent system
 -   [ ] Start [IBM --- Build AI Agents using MCP on
     Coursera](https://www.coursera.org/learn/build-ai-agents-using-mcp).
+-   [ ] Complete the first module, *Getting Started with MCP*, including
+    the MCP architecture, clients, servers, transports and Python labs.
 -   [ ] Study MCP concepts: host, client, server, tools, resources,
     prompts and transports.
 -   [ ] Understand that MCP standardises an integration interface; it
@@ -231,6 +241,13 @@ shared state.
 
 -   [ ] Study the LangGraph sections of the [freeCodeCamp Agentic AI
     course](https://www.youtube.com/watch?v=Zy7EXDONlTY).
+-   [ ] Prioritise these timestamps:
+    -   06:30-07:44: Why LangGraph?
+    -   07:44-08:29: Core components
+    -   08:29-09:19: Sequential workflows
+    -   09:19-10:15: Parallel workflows
+    -   10:15-11:06: Conditional workflows
+    -   11:06-11:35: Iterative workflows
 -   [ ] Work through relevant beginner material in [LangChain Academy
     --- Introduction to
     LangGraph](https://academy.langchain.com/courses/intro-to-langgraph).
@@ -289,6 +306,11 @@ engineering operations.
 -   [ ] Study LangGraph checkpointing and persistence in [LangChain
     Academy --- Introduction to
     LangGraph](https://academy.langchain.com/courses/intro-to-langgraph).
+-   [ ] Prioritise these timestamps from the freeCodeCamp course:
+    -   12:43-13:51: Persistence
+    -   14:10-15:16: Threading and permanent memory
+    -   15:16-15:40: Monitoring with LangSmith
+    -   17:50-18:48: Human-in-the-loop
 -   [ ] Study interrupts and human-in-the-loop workflows in the
     [LangGraph
     documentation](https://docs.langchain.com/oss/python/langgraph/interrupts).
@@ -336,6 +358,11 @@ verifiable findings.
 -   [ ] Watch [freeCodeCamp --- System Design for AI Agents: Building a
     Multi-Agent PR
     Reviewer](https://www.youtube.com/watch?v=iqRcGCah0Kw).
+-   [ ] Prioritise these timestamps:
+    -   00:06-00:33: System design and failure modes
+    -   00:42-00:54: Reviewer mindsets
+    -   00:54-01:17: Parallel review agents and memory
+    -   01:38-02:03: Orchestration and implementation
 -   [ ] Focus on review dimensions, parallel reviewers, orchestration,
     false positives and validation.
 -   [ ] Study how to retrieve a pull-request diff and relevant
@@ -398,6 +425,9 @@ task and verify the result.
 
 -   [ ] Read the [OpenHands
     introduction](https://docs.openhands.dev/overview/introduction).
+-   [ ] Prioritise these timestamps from the freeCodeCamp course:
+    -   15:40-16:54: Integrating tools
+    -   18:48-19:52: CI/CD and Docker deployment
 -   [ ] Study how a coding agent uses a workspace, terminal, files and
     tools.
 -   [ ] Review relevant CI/CD and deployment sections of the
@@ -472,6 +502,10 @@ understand where retrieval-augmented generation fits.
 
 -   [ ] Revisit the PR-review architecture video, especially
     orchestration and reliability sections.
+-   [ ] Prioritise these timestamps:
+    -   00:19-00:42: Reliability engineering and failure modes
+    -   00:54-01:17: Multi-agent orchestration
+    -   02:03 onwards: Verification and implementation milestones
 -   [ ] Review MCP security and permission concepts in the [IBM Coursera
     course](https://www.coursera.org/learn/build-ai-agents-using-mcp).
 -   [ ] Read an introduction to [RAG in the LangChain
