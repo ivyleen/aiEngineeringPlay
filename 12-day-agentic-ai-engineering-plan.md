@@ -20,6 +20,34 @@ of a long video.
 
 ---
 
+## Contents
+
+- [What you will learn](#what-you-will-learn)
+- [0. Development setup](#0-development-setup)
+  - [VS Code and Copilot workflow](#vs-code-and-copilot-workflow)
+  - [Repository structure](#repository-structure)
+  - [Initial setup checklist](#initial-setup-checklist)
+- [Learning outcome and scope](#learning-outcome-and-scope)
+- [Essential concepts to add](#essential-concepts-to-add)
+- [Time-budget rule for video timestamps](#time-budget-rule-for-video-timestamps)
+- [Day 1: Agent fundamentals and tool calling](#day-1--agent-fundamentals-and-tool-calling)
+- [Day 2: Tool integration and MCP](#day-2--tool-integration-and-mcp)
+- [Day 3: LangGraph and workflow orchestration](#day-3--langgraph-and-workflow-orchestration)
+- [Day 4: Persistence, memory and human approval](#day-4--persistence-memory-and-human-approval)
+- [Day 5: Build the PR review agent](#day-5--build-the-pr-review-agent)
+- [Day 6: Coding agent, Git and Jenkins](#day-6--coding-agent-git-and-jenkins)
+- [Day 7: Integration, reliability and RAG introduction](#day-7--integration-reliability-and-rag-introduction)
+- [Day 8: Production readiness and secure operations](#day-8--production-readiness-and-secure-operations)
+- [Day 9: Evaluation, observability and operational ownership](#day-9--evaluation-observability-and-operational-ownership)
+- [Day 10: Senior architecture design](#day-10--senior-architecture-design)
+- [Day 11: Hard failure, security and incident simulation](#day-11--hard-failure-security-and-incident-simulation)
+- [Day 12: Senior evaluation and interview capstone](#day-12--senior-evaluation-and-interview-capstone)
+- [Concepts to keep straight](#concepts-to-keep-straight)
+- [How to use Copilot throughout the sprint](#how-to-use-copilot-throughout-the-sprint)
+- [What not to do during this sprint](#what-not-to-do-during-this-sprint)
+- [End-of-sprint acceptance criteria](#end-of-sprint-acceptance-criteria)
+- [Official and learning references](#official-and-learning-references)
+
 ## What you will learn
 
 | Area | Skills gained |
