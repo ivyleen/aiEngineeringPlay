@@ -1,6 +1,6 @@
 # aiEngineeringPlay
 
-This repository contains a seven-day sprint for building practical agentic
+This repository contains a twelve-day sprint for building practical agentic
 AI engineering workflows in Python.
 
 ## Python setup
