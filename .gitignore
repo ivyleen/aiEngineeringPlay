@@ -9,7 +9,16 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .coverage
+coverage.xml
 htmlcov/
 build/
 dist/
 *.egg-info/
+
+# Local state and runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+logs/
+qdrant_storage/
+evaluation-results/

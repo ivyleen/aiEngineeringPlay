@@ -27,8 +27,6 @@ of a long video.
   - [VS Code and Copilot workflow](#vs-code-and-copilot-workflow)
   - [Repository structure](#repository-structure)
   - [Initial setup checklist](#initial-setup-checklist)
-- [Learning outcome and scope](#learning-outcome-and-scope)
-- [Essential concepts to add](#essential-concepts-to-add)
 - [Time-budget rule for video timestamps](#time-budget-rule-for-video-timestamps)
 - [Day 1: Agent fundamentals and tool calling](#day-1--agent-fundamentals-and-tool-calling)
 - [Day 2: Tool integration and MCP](#day-2--tool-integration-and-mcp)
@@ -42,27 +40,24 @@ of a long video.
 - [Day 10: Senior architecture design](#day-10--senior-architecture-design)
 - [Day 11: Hard failure, security and incident simulation](#day-11--hard-failure-security-and-incident-simulation)
 - [Day 12: Senior evaluation and interview capstone](#day-12--senior-evaluation-and-interview-capstone)
-- [Concepts to keep straight](#concepts-to-keep-straight)
-- [How to use Copilot throughout the sprint](#how-to-use-copilot-throughout-the-sprint)
-- [What not to do during this sprint](#what-not-to-do-during-this-sprint)
 - [End-of-sprint acceptance criteria](#end-of-sprint-acceptance-criteria)
 - [Official and learning references](#official-and-learning-references)
 
 ## What you will learn
 
-| Area | Skills gained |
-|---|---|
-| Agent fundamentals | LLM calls, agent loops, tools, structured output and Pydantic models |
-| MCP | MCP hosts, clients, servers, tools, resources and safe transports |
-| Workflow orchestration | LangGraph state, nodes, edges, branching, loops and approvals |
-| Persistence | Checkpoints, thread IDs, interruptions, resume and audit trails |
-| PR review | Multi-reviewer structure, diff evidence, deduplication and false-positive control |
-| Coding automation | Workspace restrictions, Git operations, tests and controlled Jenkins delivery |
-| Reliability | Retries, timeouts, idempotency, bounded execution and failure handling |
-| Security | Secrets, authorization, sandboxing, prompt injection and least privilege |
-| RAG | Chunking, embeddings, vector retrieval and source-aware context |
-| Evaluation | Acceptance criteria, pytest coverage, findings validation and outcome metrics |
-| Operations | Model cost and latency, structured logs, configuration and basic rollback |
+| Area                   | Skills gained                                                                     |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| Agent fundamentals     | LLM calls, agent loops, tools, structured output and Pydantic models              |
+| MCP                    | MCP hosts, clients, servers, tools, resources and safe transports                 |
+| Workflow orchestration | LangGraph state, nodes, edges, branching, loops and approvals                     |
+| Persistence            | Checkpoints, thread IDs, interruptions, resume and audit trails                   |
+| PR review              | Multi-reviewer structure, diff evidence, deduplication and false-positive control |
+| Coding automation      | Workspace restrictions, Git operations, tests and controlled Jenkins delivery     |
+| Reliability            | Retries, timeouts, idempotency, bounded execution and failure handling            |
+| Security               | Secrets, authorization, sandboxing, prompt injection and least privilege          |
+| RAG                    | Chunking, embeddings, vector retrieval and source-aware context                   |
+| Evaluation             | Acceptance criteria, pytest coverage, findings validation and outcome metrics     |
+| Operations             | Model cost and latency, structured logs, configuration and basic rollback         |
 
 # 0. Development setup
 
@@ -71,15 +66,21 @@ of a long video.
 Use VS Code as the main development environment and GitHub Copilot as
 your coding assistant.
 
-Use Copilot for: - Explaining unfamiliar code and concepts. - Suggesting
-implementation approaches. - Generating first drafts of small functions
-and tests. - Refactoring and debugging. - Explaining errors and test
-failures.
+Use Copilot for:
 
-You remain responsible for: - Choosing the architecture. - Reviewing
-generated code. - Checking security and permissions. - Running tests and
-verifying actual results. - Understanding every component before relying
-on it.
+- Explaining unfamiliar code and concepts.
+- Suggesting implementation approaches.
+- Generating first drafts of small functions and tests.
+- Refactoring and debugging.
+- Explaining errors and test failures.
+
+You remain responsible for:
+
+- Choosing the architecture.
+- Reviewing generated code.
+- Checking security and permissions.
+- Running tests and verifying actual results.
+- Understanding every component before relying on it.
 
 **Do not accept generated code blindly.** Ask Copilot to explain
 non-obvious decisions, inspect the diff, and run tests.
@@ -97,6 +98,11 @@ aiEngineeringPlay/
 ├── day-05-pr-review-agent/
 ├── day-06-coding-agent/
 ├── day-07-integration/
+├── day-08-production-readiness/
+├── day-09-evaluation-observability/
+├── day-10-senior-architecture/
+├── day-11-incidents/
+├── day-12-senior-capstone/
 ├── docs/
 ├── tests/
 ├── .github/
@@ -108,106 +114,28 @@ aiEngineeringPlay/
 You can adjust this structure as the project grows, but keep each day's
 experiments easy to find.
 
-## Learning outcome and scope
-
-The goal is not to build a production platform. Build one small, observable,
-permission-controlled workflow that demonstrates the complete agent lifecycle:
-reasoning, tools, workflow state, human approval, tests and evidence-based
-delivery.
-
-## Essential concepts to add
-
-The following concepts are required for production-oriented agentic automation
-work and are missing or only implicit in the current plan:
-
-- **Authentication and authorization:** Distinguish user, service and model
-  credentials; use least-privilege identities; and enforce permission checks
-  before tools execute external actions.
-- **Secrets management:** Store credentials outside source control, rotate
-  secrets, avoid secrets in logs or prompts and use environment-specific
-  configuration.
-- **Prompt and tool-output injection:** Treat ticket text, repository content,
-  API responses and retrieved documents as untrusted instructions.
-- **Sandboxing and command control:** Allowlist commands and tool operations,
-  restrict filesystem paths and use separate environments for testing.
-- **Observability:** Capture traces, structured logs, model latency and cost,
-  tool duration, error codes and workflow outcomes.
-- **API reliability:** Handle rate limits, timeouts, cancellation, pagination
-  and provider availability. Use bounded retries and circuit-breaking only
-  where a safe retry is possible.
-- **Idempotency in practice:** Define stable request keys and deduplicate
-  comments, branches, commits, pushes and Jenkins builds.
-- **Model and prompt versioning:** Version prompts, model configuration and
-  structured schemas so behaviour changes can be reproduced and evaluated.
-- **Evaluation beyond unit tests:** Measure task success, supported findings,
-  false positives, tool-choice accuracy, latency and cost with fixed fixtures.
-- **Deployment and operations:** Define configuration, health checks, graceful
-  shutdown, state backups, migration and rollback at a basic level.
-- **Content and data boundaries:** Understand data retention, privacy,
-  classification and whether repository, ticket or customer data may leave the
-  approved environment.
-
-These concepts should be introduced through the existing guardrails and
-mock integrations rather than becoming separate production modules. For
-example, the mock Jira and Jenkins tools can enforce authorization and
-idempotency while audit events capture model, tool and approval outcomes.
-
 ## Time-budget rule for video timestamps
 
-- Day 1 video segments: fixed at 3 hours 19 minutes.
-- Day 2 video segments: fixed at 3 hours 3 minutes.
-- Day 3 video segments: fixed at 5 hours 5 minutes.
-- Day 4 video segments: fixed at 3 hours 37 minutes.
-- Day 5 video segments: fixed at 1 hour 27 minutes.
-- Day 6 video segments: fixed at 2 hours 18 minutes.
-- Day 7 has known fixed segments of 46 minutes total:
-  00:19-00:42 and 00:54-01:17. The 02:03 onwards segment has no stated end
-  time, so record its playback duration separately rather than inventing a
-  timestamp duration.
+The following amounts of the listed videos are expected to be watched:
 
-## Notes
+- Day 1: 3 hours 19 minutes.
+- Day 2: 3 hours 3 minutes.
+- Day 3: 5 hours 5 minutes.
+- Day 4: 3 hours 37 minutes.
+- Day 5: 1 hour 27 minutes.
+- Day 6: 2 hours 18 minutes.
+- Day 7: 46 minutes from the two listed timestamp ranges:
+  00:19-00:42 and 00:54-01:17. The 02:03 onwards section has no specified end
+  time, so its additional duration cannot be calculated.
 
-Use mock Jira and Jenkins integrations throughout the sprint. PostgreSQL,
-LangSmith, production infrastructure, real deployment and a full RAG platform
-are optional extensions rather than sprint requirements.
-
-Choose one LLM provider for the main implementation. Keep provider-specific
-code behind a small abstraction so examples can be switched or mocked for
-tests. Add a mock LLM or deterministic model response for development and
-failure testing whenever provider access or cost is not useful.
+These are fixed video viewing durations, separate from setup, reading,
+course labs and implementation work.
 
 ## Guardrails for every day
 
-- Add one focused pytest test for each tool or workflow behaviour introduced.
-- Record model decisions, tool calls, results, errors and approval decisions.
-- Validate structured model output before application code uses it.
-- Limit tool calls, retries, command time and token usage.
-- Restrict filesystem and shell access to the designated workspace.
-- Do not run external side effects without approval.
-- Do not claim tests passed unless actual command output confirms it.
-
-## Suggested shared foundation
-
-Create a small shared Python package rather than copying integrations across
-days:
-
-```text
-src/agentic_engineering/
-├── config.py
-├── llm.py
-├── logging.py
-├── models.py
-├── tools/
-└── tests/
-```
-
-Provide stable mock Jira and Jenkins services, a read-only repository tool,
-structured audit events and Pydantic configuration models. Keep workflow logic
-separate from provider-specific prompts and API calls.
-
-Use SQLite for LangGraph checkpointing during this sprint. Record each decision
-and external-action attempt with a timestamp, workflow identifier, action,
-input, result and approval status.
+Test each behavior; validate model output; limit calls, retries, time and
+tokens; restrict filesystem and shell access; require approval for external
+actions; and report test results only from actual command output.
 
 ## Initial setup checklist
 
@@ -227,46 +155,21 @@ input, result and approval status.
 
 Suggested initial stack:
 
-Concern Starting choice
-
----
-
-Language Python
-IDE VS Code
-Coding assistant GitHub Copilot
-LLM OpenAI or Anthropic
-Agent orchestration LangGraph
-Tool integration Python functions first, then MCP
-API/backend FastAPI when needed
-Workflow state LangGraph checkpointer; PostgreSQL later
-Git Git CLI and/or GitHub API
-Jira Jira REST API or mock data
-CI Jenkins API or mock endpoint
-Tests pytest
-Retrieval later Qdrant plus an embedding model
-
-## Suggested Copilot repository instructions
-
-Put a short version of these rules in `.github/copilot-instructions.md`:
-
-```markdown
-# Project guidance
-
-- This repository is a learning project for enterprise agentic software engineering.
-- Use Python 3, type hints and small, testable modules.
-- Prefer clear code over clever abstractions.
-- Add pytest tests for meaningful behaviour.
-- Never hardcode API keys, passwords or tokens.
-- Read and validate tool inputs; restrict filesystem access to the designated workspace.
-- Do not run destructive shell or Git commands without explicit approval.
-- Treat model output as untrusted input and validate it before acting.
-- Do not claim tests passed unless actual test output confirms it.
-- Require approval for external or consequential actions such as pushing changes,
-  updating Jira workflow state or triggering a real Jenkins job.
-- Explain significant architectural choices and mention relevant limitations.
-```
-
----
+| Concern             | Starting choice                          |
+| ------------------- | ---------------------------------------- |
+| Language            | Python                                   |
+| IDE                 | VS Code                                  |
+| Coding assistant    | GitHub Copilot                           |
+| LLM                 | OpenAI or Anthropic                      |
+| Agent orchestration | LangGraph                                |
+| Tool integration    | Python functions first, then MCP         |
+| API/backend         | FastAPI when needed                      |
+| Workflow state      | LangGraph checkpointer; PostgreSQL later |
+| Git                 | Git CLI and/or GitHub API                |
+| Jira                | Jira REST API or mock data               |
+| CI                  | Jenkins API or mock endpoint             |
+| Tests               | pytest                                   |
+| Retrieval later     | Qdrant plus an embedding model           |
 
 # Day 1 --- Agent fundamentals and tool calling
 
@@ -304,15 +207,6 @@ introductory sections; chapter labels and timestamps can change.
 - [ ] Ask the agent to inspect a small repository and explain its
       structure.
 - [ ] Log each tool call, arguments and result.
-
-## Use Copilot deliberately
-
-Try prompts such as: - "Explain how tool calling works in this example
-before changing anything." - "Suggest a minimal implementation of a
-read-only file-listing tool. Include path validation." - "Write pytest
-tests for valid paths, missing files and paths outside the allowed
-workspace." - "Review this diff for security problems. Do not modify the
-code."
 
 ## Test
 
@@ -717,119 +611,119 @@ a failure-test report and a demonstration.
 
 ---
 
-## Day 8 --- Production readiness and secure operations
+# Day 8 --- Production readiness and secure operations
 
 **Objective:** Turn the prototype into a policy-controlled, observable
 service that can be reviewed before real deployment.
 
 ### Study
 
--   [ ] Review authentication and authorization patterns for users,
-    service identities and agent tools.
--   [ ] Study least privilege, secrets management and credential rotation.
--   [ ] Study prompt-injection, tool-output injection and data-exfiltration
-    defenses.
--   [ ] Review multi-tenancy isolation, data classification, retention and
-    privacy boundaries.
--   [ ] Review threat modelling, kill switches and incident-response basics.
+- [ ] Review authentication and authorization patterns for users,
+      service identities and agent tools.
+- [ ] Study least privilege, secrets management and credential rotation.
+- [ ] Study prompt-injection, tool-output injection and data-exfiltration
+      defenses.
+- [ ] Review multi-tenancy isolation, data classification, retention and
+      privacy boundaries.
+- [ ] Review threat modelling, kill switches and incident-response basics.
 
 ### Build
 
--   [ ] Add service-level authentication and authorization checks for external
-    tools.
--   [ ] Move mock credentials to environment-based configuration.
--   [ ] Add a tenant or workspace identifier to audit events and workflow state.
--   [ ] Enforce explicit data-handling boundaries for prompts and retrieved
-    documents.
--   [ ] Add a kill switch or emergency approval policy for consequential tools.
--   [ ] Document a threat model covering the LLM, tools, MCP, filesystem,
-    Git, Jenkins and retrieved content.
--   [ ] Create a one-page deployment and rollback plan with health checks,
-    configuration, state backup and restore.
+- [ ] Add service-level authentication and authorization checks for external
+      tools.
+- [ ] Move mock credentials to environment-based configuration.
+- [ ] Add a tenant or workspace identifier to audit events and workflow state.
+- [ ] Enforce explicit data-handling boundaries for prompts and retrieved
+      documents.
+- [ ] Add a kill switch or emergency approval policy for consequential tools.
+- [ ] Document a threat model covering the LLM, tools, MCP, filesystem,
+      Git, Jenkins and retrieved content.
+- [ ] Create a one-page deployment and rollback plan with health checks,
+      configuration, state backup and restore.
 
 ### Test
 
--   [ ] Attempt an unauthorized tool call and confirm it is rejected.
--   [ ] Simulate prompt-injected ticket or document content.
--   [ ] Test tenant/workspace isolation.
--   [ ] Verify secrets never appear in prompts, logs or audit events.
--   [ ] Exercise the kill switch during an active workflow.
+- [ ] Attempt an unauthorized tool call and confirm it is rejected.
+- [ ] Simulate prompt-injected ticket or document content.
+- [ ] Test tenant/workspace isolation.
+- [ ] Verify secrets never appear in prompts, logs or audit events.
+- [ ] Exercise the kill switch during an active workflow.
 
 **Deliverable:** A threat model, authorization rules, secure configuration,
 audit boundaries and a basic deployment/rollback plan.
 
-------------------------------------------------------------------------
+---
 
-## Day 9 --- Evaluation, observability and operational ownership
+# Day 9 --- Evaluation, observability and operational ownership
 
 **Objective:** Make quality measurable and the system understandable during
 normal operation and incidents.
 
 ### Study
 
--   [ ] Review SLOs, latency budgets, error budgets and on-call signals.
--   [ ] Study structured tracing, correlation IDs and workflow-level metrics.
--   [ ] Review model-cost tracking, capacity limits and concurrency/backpressure.
--   [ ] Study canary releases, shadow evaluation and deterministic replay.
--   [ ] Review governance, auditability and incident review practices.
+- [ ] Review SLOs, latency budgets, error budgets and on-call signals.
+- [ ] Study structured tracing, correlation IDs and workflow-level metrics.
+- [ ] Review model-cost tracking, capacity limits and concurrency/backpressure.
+- [ ] Study canary releases, shadow evaluation and deterministic replay.
+- [ ] Review governance, auditability and incident review practices.
 
 ### Build
 
--   [ ] Add fixed evaluation fixtures for clear, ambiguous and unsafe inputs.
--   [ ] Measure task success, supported findings, false positives, tool-choice
-    accuracy, latency and estimated model cost.
--   [ ] Add a trace or audit correlation ID across every workflow step and
-    external tool call.
--   [ ] Export model, tool, approval and failure outcomes as structured metrics
-    or JSON records.
--   [ ] Add bounded concurrency and a configurable maximum for tool calls,
-    retries and provider cost.
--   [ ] Define SLOs, alert thresholds and an incident runbook.
--   [ ] Prepare a final architecture document that identifies tradeoffs,
-    limitations and known open risks.
+- [ ] Add fixed evaluation fixtures for clear, ambiguous and unsafe inputs.
+- [ ] Measure task success, supported findings, false positives, tool-choice
+      accuracy, latency and estimated model cost.
+- [ ] Add a trace or audit correlation ID across every workflow step and
+      external tool call.
+- [ ] Export model, tool, approval and failure outcomes as structured metrics
+      or JSON records.
+- [ ] Add bounded concurrency and a configurable maximum for tool calls,
+      retries and provider cost.
+- [ ] Define SLOs, alert thresholds and an incident runbook.
+- [ ] Prepare a final architecture document that identifies tradeoffs,
+      limitations and known open risks.
 
 ### Test
 
--   [ ] Replay one successful workflow and one failed workflow.
--   [ ] Trigger a timeout and confirm cancellation is bounded.
--   [ ] Saturate or exceed the concurrency limit and verify backpressure.
--   [ ] Compare evaluation results against a fixed baseline.
--   [ ] Run a short incident exercise and document corrective actions.
+- [ ] Replay one successful workflow and one failed workflow.
+- [ ] Trigger a timeout and confirm cancellation is bounded.
+- [ ] Saturate or exceed the concurrency limit and verify backpressure.
+- [ ] Compare evaluation results against a fixed baseline.
+- [ ] Run a short incident exercise and document corrective actions.
 
 **Deliverable:** An evaluation report, structured observability, runbook,
 architecture tradeoffs and an operating summary for the prototype.
 
-------------------------------------------------------------------------
+---
 
-## Day 10 --- Senior architecture design
+# Day 10 --- Senior architecture design
 
 **Objective:** Practice making and defending architecture decisions for an
 enterprise agentic system.
 
 ### Study
 
--   Review stateless versus stateful agents and workflow versus agent-driven
-    control.
--   Review synchronous, asynchronous, event-driven and durable-execution
-    patterns.
--   Study multi-agent boundaries: when to specialise, coordinate or avoid
-    multiple agents.
--   Study multi-tenancy, service ownership and platform versus application
-    responsibilities.
--   Review architectural diagrams, tradeoffs and Architecture Decision Records
-    (ADRs).
+- Review stateless versus stateful agents and workflow versus agent-driven
+  control.
+- Review synchronous, asynchronous, event-driven and durable-execution
+  patterns.
+- Study multi-agent boundaries: when to specialise, coordinate or avoid
+  multiple agents.
+- Study multi-tenancy, service ownership and platform versus application
+  responsibilities.
+- Review architectural diagrams, tradeoffs and Architecture Decision Records
+  (ADRs).
 
 ### Build
 
--   [ ] Draw a target architecture with trust boundaries, identities and data
-    flows.
--   [ ] Define workload boundaries for Jira, Git, Jenkins, MCP, state storage,
-    retrieval and model providers.
--   [ ] Write three ADRs covering workflow orchestration, persistence and
-    approval boundaries.
--   [ ] Define the system's consistency, retry, ordering and recovery model.
--   [ ] Identify what is intentionally not agent-controlled.
--   [ ] Prepare to explain scale, cost, latency and failure tradeoffs.
+- [ ] Draw a target architecture with trust boundaries, identities and data
+      flows.
+- [ ] Define workload boundaries for Jira, Git, Jenkins, MCP, state storage,
+      retrieval and model providers.
+- [ ] Write three ADRs covering workflow orchestration, persistence and
+      approval boundaries.
+- [ ] Define the system's consistency, retry, ordering and recovery model.
+- [ ] Identify what is intentionally not agent-controlled.
+- [ ] Prepare to explain scale, cost, latency and failure tradeoffs.
 
 ### Architecture exercise
 
@@ -841,208 +735,106 @@ Answer the senior interview question:
 **Deliverable:** Target architecture, three ADRs, trust-boundary diagram,
 capacity assumptions and failure/recovery tradeoffs.
 
-------------------------------------------------------------------------
+---
 
-## Day 11 --- Hard failure, security and incident simulation
+# Day 11 --- Hard failure, security and incident simulation
 
 **Objective:** Rehearse senior incident-response and security decisions.
 
 ### Study
 
--   [ ] Review backpressure, concurrency limits and circuit breakers.
--   [ ] Study deterministic replay, durable queues and dead-letter handling.
--   [ ] Review prompt injection, indirect prompt injection and tool confusion.
--   [ ] Study secrets exposure, supply-chain risk and model-output tampering.
--   [ ] Review incident severity, containment, recovery and blameless review.
+- [ ] Review backpressure, concurrency limits and circuit breakers.
+- [ ] Study deterministic replay, durable queues and dead-letter handling.
+- [ ] Review prompt injection, indirect prompt injection and tool confusion.
+- [ ] Study secrets exposure, supply-chain risk and model-output tampering.
+- [ ] Review incident severity, containment, recovery and blameless review.
 
 ### Build
 
--   [ ] Define an incident severity matrix for agent actions.
--   [ ] Add model-provider, MCP and external-service outage fixtures.
--   [ ] Simulate stale state, duplicate requests and partial external side effects.
--   [ ] Add a containment mode that disables writes and external actions.
--   [ ] Extend the runbook with rollback, replay, manual recovery and kill-switch
-    procedures.
--   [ ] Run a threat-model review and document the riskiest unimplemented
-    control.
+- [ ] Define an incident severity matrix for agent actions.
+- [ ] Add model-provider, MCP and external-service outage fixtures.
+- [ ] Simulate stale state, duplicate requests and partial external side effects.
+- [ ] Add a containment mode that disables writes and external actions.
+- [ ] Extend the runbook with rollback, replay, manual recovery and kill-switch
+      procedures.
+- [ ] Run a threat-model review and document the riskiest unimplemented
+      control.
 
 ### Interview exercise
 
 Prepare answers for:
 
--   "What happens if the model loops or calls a tool repeatedly?"
--   "How do you prevent an agent from using an MCP server outside its
-    permission boundary?"
--   "How do you recover if Jenkins succeeds but the workflow times out before
-    recording the build?"
--   "How do you stop an unsafe agent release without restarting every service?"
+- "What happens if the model loops or calls a tool repeatedly?"
+- "How do you prevent an agent from using an MCP server outside its
+  permission boundary?"
+- "How do you recover if Jenkins succeeds but the workflow times out before
+  recording the build?"
+- "How do you stop an unsafe agent release without restarting every service?"
 
 **Deliverable:** Failure matrix, containment mode, updated runbook and a
 recorded or written incident walkthrough.
 
-------------------------------------------------------------------------
+---
 
-## Day 12 --- Senior evaluation and interview capstone
+# Day 12 --- Senior evaluation and interview capstone
 
 **Objective:** Demonstrate engineering judgment, not only implementation
 ability.
 
 ### Study
 
--   [ ] Review AI quality strategy: offline evaluation, shadow evaluation,
-    human review and online monitoring.
--   [ ] Study canary releases, regression baselines and drift detection.
--   [ ] Review cross-team governance, policy as code and model-provenance
-    requirements.
--   [ ] Study cost engineering, context-window limits and model-routing
-    decisions.
--   [ ] Prepare examples of disagreement, tradeoff and ownership decisions.
+- [ ] Review AI quality strategy: offline evaluation, shadow evaluation,
+      human review and online monitoring.
+- [ ] Study canary releases, regression baselines and drift detection.
+- [ ] Review cross-team governance, policy as code and model-provenance
+      requirements.
+- [ ] Study cost engineering, context-window limits and model-routing
+      decisions.
+- [ ] Prepare examples of disagreement, tradeoff and ownership decisions.
 
 ### Build
 
--   [ ] Run a benchmark across fixed safe, ambiguous and unsafe fixtures.
--   [ ] Report success rate, false positives, unsupported findings, latency,
-    cost and recovery rate.
--   [ ] Add a quality gate that blocks promotion when a baseline is exceeded.
--   [ ] Write a rollout plan with canary scope, rollback thresholds and owners.
--   [ ] Create a 10-minute architecture and security demonstration.
--   [ ] Prepare a written or recorded explanation of one failed design decision
-    and what you would change.
+- [ ] Run a benchmark across fixed safe, ambiguous and unsafe fixtures.
+- [ ] Report success rate, false positives, unsupported findings, latency,
+      cost and recovery rate.
+- [ ] Add a quality gate that blocks promotion when a baseline is exceeded.
+- [ ] Write a rollout plan with canary scope, rollback thresholds and owners.
+- [ ] Prepare a written or recorded explanation of one failed design decision
+      and what you would change.
 
 ### Senior interview exercises
 
 Practice concise answers to:
 
--   "Where should agents be used, and where should deterministic code remain?"
--   "How do you design for human accountability?"
--   "How would you evaluate an agent beyond unit tests?"
--   "How do you prevent a high-quality demo from becoming an unsafe production
-    workflow?"
--   "What would you do after a tool causes an unintended side effect?"
--   "How do you balance model capability, cost, latency and auditability?"
+- "Where should agents be used, and where should deterministic code remain?"
+- "How do you design for human accountability?"
+- "How would you evaluate an agent beyond unit tests?"
+- "How do you prevent a high-quality demo from becoming an unsafe production
+  workflow?"
+- "What would you do after a tool causes an unintended side effect?"
+- "How do you balance model capability, cost, latency and auditability?"
 
 **Deliverable:** Evaluation baseline, promotion gate, rollout plan,
 architecture demo and senior interview answers.
-
-------------------------------------------------------------------------
-
-# Concepts to keep straight
-
----
-
-Concept Responsibility Example in this project
-
----
-
-LLM Reasoning and language Analyse a ticket
-
-Agent Uses an LLM, Coding agent
-instructions and tools  
- to pursue a task
-
-Tool/function Performs an operation Read a file, run tests
-
-Skill Reusable task Team PR-review
-instructions and checklist
-knowledge
-
-MCP Standard interface for Jira MCP server
-exposing tools/context
-
-LangGraph Orchestrates workflow Ticket-to-delivery
-and state workflow
-
-State/checkpoint Retains progress and Current plan and test
-supports resuming results
-
-RAG Retrieves relevant Find internal
-knowledge architecture guidance
-
-Evaluation Checks quality and Verify acceptance
-correctness criteria and test
-results
-
----
-
-# How to use Copilot throughout the sprint
-
-Use Copilot as an implementation partner, not as the architect or source
-of truth.
-
-Useful prompt patterns:
-
-**Before implementation** \> Explain the problem and propose a minimal
-design. Do not write code yet. Identify assumptions, risks and test
-cases.
-
-**During implementation** \> Implement only this small component. Use
-type hints, input validation and clear errors. Do not change unrelated
-files.
-
-**For tests** \> Write pytest tests for normal cases, edge cases and
-invalid input. Do not change the implementation yet.
-
-**For review** \> Review this diff for correctness, security and
-maintainability. Report findings with file and line references. Do not
-modify files.
-
-**For learning** \> Explain this code step by step. Identify which parts
-are application logic, model calls, tool execution and orchestration.
-
-# What not to do during this sprint
-
-- Do not build a large multi-agent system before a single agent works.
-- Do not give an agent unrestricted shell, filesystem or production
-  access.
-- Do not trust an LLM's claim that tests passed; inspect real test
-  output.
-- Do not use a vector database as a replacement for Jira, Git or
-  Jenkins APIs.
-- Do not spend the whole week watching courses.
-- Do not try to productionise every component in twelve days.
-- Do not let Copilot generate large amounts of code that you cannot
-  explain.
 
 # End-of-sprint acceptance criteria
 
 By the end of Day 12, aim to be able to:
 
-- [ ] Explain LLMs, agents, tools, skills, MCP, LangGraph, state, RAG
-      and evaluation.
-- [ ] Build a Python agent that calls tools.
-- [ ] Expose and consume tools through a basic MCP integration.
-- [ ] Build a stateful LangGraph workflow with conditional routing and
-      human approval.
-- [ ] Pause and resume a workflow.
-- [ ] Produce structured PR-review findings and validate them against
-      a diff.
-- [ ] Make a controlled code change in a local repository and run
-      tests.
-- [ ] Explain how Git and Jenkins fit into the workflow.
-- [ ] Identify security, reliability and idempotency risks.
-- [ ] Explain authentication, authorization, secrets, prompt injection and
-      least-privilege tool boundaries.
-- [ ] Define basic observability, model-cost tracking, API timeout/retry
-      behaviour and idempotency keys.
-- [ ] Version prompts and structured schemas, and run fixed evaluation fixtures
-      that measure task success and false positives.
-- [ ] Explain basic deployment, rollback and data-boundary responsibilities.
-- [ ] Threat-model an agentic workflow and enforce authorization, workspace
-      isolation and safe secret handling.
-- [ ] Measure task success, supported findings, false positives, latency,
-      cost and error behaviour with fixed fixtures.
-- [ ] Operate an incident runbook and explain SLO, rollback, kill-switch and
-      replay requirements.
-- [ ] Defend architecture tradeoffs with ADRs, trust boundaries and capacity
-      assumptions.
+- [ ] Deliver a controlled agentic workflow with tool boundaries, persistence,
+      approvals and real test evidence.
+- [ ] Build structured PR-review and coding-agent prototypes.
+- [ ] Threat-model an agentic system and enforce authorization, secrets,
+      sandboxing and data boundaries.
+- [ ] Define observability, SLOs, cost limits, retries and idempotency.
+- [ ] Evaluate task success, false positives, latency and cost with fixed
+      fixtures.
+- [ ] Defend architecture tradeoffs through ADRs and trust-boundary diagrams.
 - [ ] Contain and recover from partial failures, repeated tools and provider
       outages.
-- [ ] Explain canary rollout, quality gates, drift, cost routing and model
-      governance.
-- [ ] Answer senior-level questions about where agents should and should not
+- [ ] Explain rollout, rollback, drift, kill switches and model governance.
+- [ ] Answer senior-level questions about when agents should and should not
       be used.
-- [ ] Demonstrate the prototype and explain its architecture and
-      limitations.
 
 # Official and learning references
 
@@ -1063,11 +855,3 @@ By the end of Day 12, aim to be able to:
   documentation](https://docs.openhands.dev/overview/introduction)
 - [LangChain RAG
   documentation](https://docs.langchain.com/oss/python/langchain/rag)
-
----
-
-**Final principle:** Build a small, observable and permission-controlled
-engineering workflow first. Add more agents, RAG and enterprise
-integrations only when they solve a demonstrated problem. Keep all work
-in `aiEngineeringPlay`, and make sure you can explain and test the code
-Copilot helps you write.
